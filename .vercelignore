@@ -1,0 +1,9 @@
+backend/
+docker-compose.yml
+openapi.yaml
+img/
+*.md
+LICENSE
+.git/
+node_modules/
+

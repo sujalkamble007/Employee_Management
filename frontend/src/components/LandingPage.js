@@ -178,43 +178,6 @@ const LandingPage = () => {
             workforce. Start using it today and experience the difference!
           </Typography>
         </Box>
-
-        <Box
-          sx={{
-            ...animationStyle,
-            marginTop: '4rem',
-            padding: '2rem',
-            textAlign: 'center',
-            backgroundColor: '#fff',
-            borderRadius: 2,
-            boxShadow: 3,
-          }}
-        >
-          <Typography variant="h5" sx={{ marginBottom: '1rem', fontWeight: 600, color: '#3f51b5' }}>
-            Learn More
-          </Typography>
-          <Typography variant="body1" sx={{ maxWidth: '800px', margin: '0 auto' }}>
-            Visit our documentation to learn more about the features, functionalities, and how to get started with our Employee Management System.
-          </Typography>
-          <Button
-            href="https://github.com/hoangsonww/Employee-Management-Fullstack-App"
-            target="_blank"
-            variant="contained"
-            sx={{
-              backgroundColor: '#3f51b5',
-              color: 'white',
-              padding: '0.75rem 1.5rem',
-              fontSize: '1rem',
-              fontWeight: 600,
-              marginTop: '1rem',
-              '&:hover': {
-                backgroundColor: '#333f91',
-              },
-            }}
-          >
-            Documentation
-          </Button>
-        </Box>
       </Container>
     </Box>
   );
