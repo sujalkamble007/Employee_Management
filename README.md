@@ -36,8 +36,8 @@ A production-ready full-stack application for managing employees and departments
 - **Swagger/OpenAPI** - API documentation
 
 ### DevOps
-- **Docker** - Containerization
 - **Vercel** - Frontend deployment
+- **Railway** - Backend deployment
 - **Maven** - Build tool
 
 ## 📋 Prerequisites
@@ -72,24 +72,24 @@ This will start:
 #### Backend Setup
 
 1. **Navigate to backend directory:**
-   ```bash
-   cd backend
-   ```
+```bash
+cd backend
+```
 
 2. **Set Java environment (macOS):**
-   ```bash
+    ```bash
    export JAVA_HOME=/opt/homebrew/opt/openjdk@11
-   ```
+    ```
 
 3. **Install dependencies:**
-   ```bash
-   mvn install
-   ```
+```bash
+mvn install
+```
 
 4. **Configure database:**
-   
+
    Create `config.properties` in the `backend` directory:
-   ```properties
+```properties
    MYSQL_HOST=localhost
    MYSQL_PORT=3306
    MYSQL_DB=employee_management
@@ -109,19 +109,19 @@ This will start:
 #### Frontend Setup
 
 1. **Navigate to frontend directory:**
-   ```bash
-   cd frontend
-   ```
+```bash
+cd frontend
+```
 
 2. **Install dependencies:**
-   ```bash
-   npm install
-   ```
+```bash
+npm install
+```
 
 3. **Start the development server:**
-   ```bash
-   npm start
-   ```
+```bash
+npm start
+```
 
    Frontend will be available at: http://localhost:3000
 
@@ -134,19 +134,15 @@ Employee-Management-Fullstack-App-master/
 │   │   ├── main/
 │   │   │   ├── java/           # Java source code
 │   │   │   └── resources/      # Configuration files
-│   │   └── test/               # Test files
 │   ├── config.properties       # Database configuration
-│   ├── pom.xml                 # Maven dependencies
-│   └── Dockerfile              # Docker configuration
+│   └── pom.xml                 # Maven dependencies
 ├── frontend/                    # React frontend
 │   ├── src/
 │   │   ├── components/         # React components
 │   │   ├── services/           # API services
 │   │   └── App.js              # Main app component
 │   ├── public/                 # Static files
-│   ├── package.json            # Node dependencies
-│   └── Dockerfile              # Docker configuration
-├── docker-compose.yml          # Docker orchestration
+│   └── package.json            # Node dependencies
 ├── vercel.json                 # Vercel deployment config
 ├── package.json                # Root package scripts
 └── README.md                   # This file
@@ -177,36 +173,6 @@ Once the backend is running, access the interactive API documentation:
 - **Swagger UI**: http://localhost:8080/swagger-ui.html
 - **OpenAPI JSON**: http://localhost:8080/v3/api-docs
 
-## 🐳 Docker Deployment
-
-### Using Docker Compose
-
-```bash
-docker-compose up --build
-```
-
-This will start:
-- Backend service on port 8080
-- Frontend service on port 3000
-- MySQL database on port 3306
-- MongoDB on port 27017
-
-### Individual Docker Builds
-
-**Backend:**
-```bash
-cd backend
-docker build -t employee-management-backend .
-docker run -p 8080:8080 employee-management-backend
-```
-
-**Frontend:**
-```bash
-cd frontend
-docker build -t employee-management-frontend .
-docker run -p 3000:80 employee-management-frontend
-```
-
 ## 🌐 Vercel Deployment
 
 ### Deploy Frontend to Vercel
@@ -230,21 +196,9 @@ docker run -p 3000:80 employee-management-frontend
 
 The `vercel.json` file is already configured for optimal deployment.
 
-## 🧪 Testing
+## 🚂 Railway Deployment
 
-### Backend Tests
-
-```bash
-cd backend
-mvn test
-```
-
-### Frontend Tests
-
-```bash
-cd frontend
-npm test
-```
+For backend deployment on Railway, see [RAILWAY_DEPLOYMENT.md](RAILWAY_DEPLOYMENT.md) for detailed instructions.
 
 ## 📝 Available Scripts
 
@@ -259,14 +213,12 @@ npm test
 ### Backend Directory
 
 - `mvn spring-boot:run` - Start Spring Boot application
-- `mvn test` - Run unit tests
 - `mvn install` - Install dependencies and build
 
 ### Frontend Directory
 
 - `npm start` - Start development server
 - `npm run build` - Build for production
-- `npm test` - Run tests
 - `npm run format` - Format code with Prettier
 
 ## 🔒 Security Features
@@ -283,10 +235,10 @@ npm test
 ### Backend Issues
 
 **Port 8080 already in use:**
-```bash
+  ```bash
 # Find and kill the process
 lsof -ti:8080 | xargs kill -9
-```
+  ```
 
 **Database connection errors:**
 - Verify MySQL and MongoDB are running
@@ -294,13 +246,13 @@ lsof -ti:8080 | xargs kill -9
 - Ensure databases are accessible
 
 **Java version issues:**
-```bash
+  ```bash
 # Verify Java version
 java -version
 
 # Set JAVA_HOME (macOS)
 export JAVA_HOME=/opt/homebrew/opt/openjdk@11
-```
+  ```
 
 ### Frontend Issues
 
@@ -311,11 +263,11 @@ lsof -ti:3000 | xargs kill -9
 ```
 
 **Module not found errors:**
-```bash
+  ```bash
 # Clean install
 rm -rf node_modules package-lock.json
-npm install
-```
+  npm install
+  ```
 
 **API connection errors:**
 - Verify backend is running on port 8080
